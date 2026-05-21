@@ -1,0 +1,1699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="CampusConnect — University Directory | Courses, Students, Faculty & More">
+<meta name="theme-color" content="#0a1628">
+<meta property="og:title" content="CampusConnect">
+<meta property="og:description" content="CampusConnect — University Directory">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23c9a84c'/><text y='.9em' font-size='60' x='10' fill='%230a1628' font-weight='900' font-family='serif'>CC</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusConnect — University Directory</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a1628;
+    --navy-mid: #112240;
+    --navy-light: #1a3560;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #8a6f2e;
+    --cream: #f5f0e8;
+    --cream-dark: #e8e0d0;
+    --white: #ffffff;
+    --text-dim: #8899aa;
+    --danger: #e05c5c;
+    --success: #4caf82;
+    --card-bg: rgba(17, 34, 64, 0.85);
+    --border: rgba(201,168,76,0.25);
+    --radius: 12px;
+    --radius-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── BG PATTERN ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 10% 10%, rgba(201,168,76,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 80% at 90% 90%, rgba(10,22,40,0.9) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px),
+      repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(201,168,76,0.04) 80px);
+    pointer-events: none;
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--navy); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 3px; }
+
+  /* ── HEADER / NAV ── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-emblem {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900; font-size: 18px;
+    color: var(--navy);
+    box-shadow: 0 4px 16px rgba(201,168,76,0.35);
+    flex-shrink: 0;
+  }
+  .logo-text { line-height: 1.15; }
+  .logo-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+  .logo-sub { font-size: 0.65rem; letter-spacing: .15em; color: var(--text-dim); text-transform: uppercase; }
+
+  nav { display: flex; align-items: center; gap: 4px; }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+    color: var(--text-dim); padding: 8px 14px; border-radius: 8px;
+    transition: all .2s;
+  }
+  nav button:hover, nav button.active { color: var(--gold); background: rgba(201,168,76,0.08); }
+  nav button.active { font-weight: 600; }
+
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+  .btn-sign { 
+    padding: 8px 20px; border-radius: 8px; font-size: 0.85rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; border: none;
+  }
+  .btn-sign.outline { background: none; border: 1px solid var(--border); color: var(--cream); }
+  .btn-sign.outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-sign.fill { background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%); color: var(--navy); }
+  .btn-sign.fill:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+  .user-chip {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    padding: 6px 14px; border-radius: 50px;
+  }
+  .user-avatar {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 700; color: var(--navy);
+  }
+  .user-name { font-size: 0.82rem; font-weight: 500; color: var(--cream); }
+  .btn-logout { background: none; border: none; cursor: pointer; color: var(--text-dim); font-size: 0.8rem; text-decoration: underline; }
+  .btn-logout:hover { color: var(--danger); }
+
+  /* ── PAGES ── */
+  .page { display: none; position: relative; z-index: 1; min-height: calc(100vh - 68px); }
+  .page.active { display: block; }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 6rem 2rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    padding: 6px 16px; border-radius: 50px; margin-bottom: 2rem;
+    font-size: 0.78rem; letter-spacing: .12em; color: var(--gold); text-transform: uppercase;
+  }
+  .hero-badge span { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 1.05;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(135deg, var(--cream) 40%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .hero p {
+    font-size: 1.1rem; color: var(--text-dim); max-width: 580px; margin: 0 auto 3rem;
+    line-height: 1.7;
+  }
+  .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 32px; border-radius: 10px; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .25s; border: none;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+    color: var(--navy); letter-spacing: .02em;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,168,76,0.45); }
+  .btn-secondary {
+    padding: 14px 32px; border-radius: 10px; font-size: 0.95rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .25s;
+    background: none; border: 1px solid var(--border); color: var(--cream);
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .stats-row {
+    display: flex; justify-content: center; gap: 4rem;
+    margin-top: 5rem; padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap; gap: 2.5rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; letter-spacing: .1em; color: var(--text-dim); text-transform: uppercase; margin-top: 4px; }
+
+  /* ── DIRECTORY PAGE ── */
+  .dir-header {
+    background: linear-gradient(180deg, rgba(17,34,64,0.95) 0%, transparent 100%);
+    padding: 3rem 2rem 2rem;
+  }
+  .dir-title-row { max-width: 1200px; margin: 0 auto 2rem; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .dir-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; }
+  .dir-title span { color: var(--gold); }
+  .btn-add-member {
+    display: flex; align-items: center; gap: 8px;
+    padding: 11px 22px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+    color: var(--navy); font-weight: 700; font-size: 0.88rem;
+    border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    transition: all .2s; white-space: nowrap;
+  }
+  .btn-add-member:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+
+  .controls-row { max-width: 1200px; margin: 0 auto; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .search-box {
+    flex: 1; min-width: 240px;
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(17,34,64,0.8); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 16px;
+  }
+  .search-box svg { color: var(--text-dim); flex-shrink: 0; }
+  .search-box input {
+    background: none; border: none; outline: none;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--cream);
+    width: 100%;
+  }
+  .search-box input::placeholder { color: var(--text-dim); }
+  .filter-btn {
+    padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border);
+    background: rgba(17,34,64,0.8); color: var(--cream);
+    font-family: 'DM Sans', sans-serif; font-size: 0.85rem; cursor: pointer;
+    transition: all .2s;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  .dir-grid {
+    max-width: 1200px; margin: 2rem auto; padding: 0 2rem 4rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+  }
+
+  /* ── MEMBER CARD ── */
+  .member-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    transition: all .3s;
+    position: relative; overflow: hidden;
+    animation: fadeUp .4s ease forwards;
+    opacity: 0; transform: translateY(16px);
+  }
+  @keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+  .member-card:hover { border-color: rgba(201,168,76,0.5); transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+  .member-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim));
+    transform: scaleX(0); transition: transform .3s;
+    transform-origin: left;
+  }
+  .member-card:hover::before { transform: scaleX(1); }
+
+  .card-top { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+  .member-avatar {
+    width: 56px; height: 56px; border-radius: 14px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700;
+    border: 2px solid rgba(201,168,76,0.3);
+  }
+  .avatar-student { background: linear-gradient(135deg, #1a4080, #0d2a5c); color: var(--gold-light); }
+  .avatar-professor { background: linear-gradient(135deg, #402a10, #5c3a14); color: var(--gold-light); }
+  .avatar-staff { background: linear-gradient(135deg, #1a4030, #0d3020); color: #7fd8a8; }
+
+  .card-info { flex: 1; min-width: 0; }
+  .member-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .member-role {
+    display: inline-block; font-size: 0.7rem; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; padding: 3px 9px; border-radius: 50px;
+  }
+  .role-student { background: rgba(60,100,200,0.2); color: #90b4f8; border: 1px solid rgba(90,140,255,0.2); }
+  .role-professor { background: rgba(200,140,60,0.2); color: var(--gold-light); border: 1px solid rgba(201,168,76,0.2); }
+  .role-staff { background: rgba(60,180,120,0.15); color: #7fd8a8; border: 1px solid rgba(60,180,120,0.2); }
+
+  .card-details { display: flex; flex-direction: column; gap: 8px; }
+  .detail-row { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: var(--text-dim); }
+  .detail-row svg { flex-shrink: 0; color: var(--gold-dim); }
+  .detail-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  .card-footer { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(201,168,76,0.1); display: flex; gap: 8px; }
+  .tag {
+    padding: 4px 10px; border-radius: 6px; font-size: 0.72rem; font-weight: 500;
+    background: rgba(201,168,76,0.08); color: var(--gold-dim);
+    border: 1px solid rgba(201,168,76,0.12);
+  }
+  .card-actions { margin-left: auto; display: flex; gap: 6px; }
+  .icon-btn {
+    width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border);
+    background: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    color: var(--text-dim); transition: all .2s;
+  }
+  .icon-btn:hover { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+  .icon-btn.del:hover { border-color: var(--danger); color: var(--danger); background: rgba(224,92,92,0.08); }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(5,12,25,0.85); backdrop-filter: blur(8px);
+    align-items: center; justify-content: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--navy-mid); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); width: 100%; max-width: 600px;
+    max-height: 90vh; overflow-y: auto;
+    animation: slideUp .3s ease;
+  }
+  @keyframes slideUp { from{transform:translateY(24px);opacity:0} to{transform:translateY(0);opacity:1} }
+  .modal-header {
+    padding: 28px 32px 20px;
+    display: flex; align-items: center; justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--navy-mid); z-index: 1;
+  }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; }
+  .modal-title span { color: var(--gold); }
+  .modal-close {
+    width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border);
+    background: none; cursor: pointer; color: var(--text-dim); display: flex; align-items: center; justify-content: center;
+    font-size: 18px; transition: all .2s;
+  }
+  .modal-close:hover { color: var(--cream); border-color: var(--cream); }
+  .modal-body { padding: 28px 32px; }
+
+  /* ── FORM ── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group.full { grid-column: 1/-1; }
+  label { font-size: 0.78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--text-dim); }
+  .form-input, .form-select, .form-textarea {
+    background: rgba(10,22,40,0.8); border: 1px solid var(--border);
+    border-radius: 8px; padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: 0.9rem; color: var(--cream);
+    outline: none; transition: border-color .2s; width: 100%;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,0.1); }
+  .form-select { cursor: pointer; }
+  .form-select option { background: var(--navy-mid); }
+  .form-textarea { resize: vertical; min-height: 80px; }
+  .form-submit {
+    width: 100%; padding: 14px; border-radius: 10px; border: none;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dim) 100%);
+    color: var(--navy); font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 1rem;
+    cursor: pointer; margin-top: 24px; transition: all .2s; letter-spacing: .02em;
+  }
+  .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.4); }
+
+  /* ── AUTH MODAL ── */
+  .auth-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+  .auth-tab {
+    flex: 1; padding: 12px; text-align: center; cursor: pointer;
+    font-size: 0.9rem; font-weight: 500; color: var(--text-dim);
+    border: none; background: none; font-family: 'DM Sans', sans-serif;
+    border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .2s;
+  }
+  .auth-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+    background: var(--navy-mid); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 20px;
+    display: flex; align-items: center; gap: 12px;
+    transform: translateY(80px); opacity: 0; transition: all .35s cubic-bezier(.34,1.56,.64,1);
+    max-width: 340px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+  #toast.success { border-color: var(--success); }
+  #toast.error { border-color: var(--danger); }
+  .toast-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 1rem; }
+  .toast-icon.success { background: rgba(76,175,130,0.15); }
+  .toast-icon.error { background: rgba(224,92,92,0.15); }
+  .toast-msg { font-size: 0.88rem; line-height: 1.4; }
+
+  /* ── PROFILE PAGE ── */
+  .profile-view {
+    max-width: 900px; margin: 3rem auto; padding: 0 2rem 4rem;
+  }
+  .profile-hero {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 40px; display: flex; align-items: center; gap: 32px;
+    margin-bottom: 24px; flex-wrap: wrap;
+  }
+  .profile-avatar-lg {
+    width: 100px; height: 100px; border-radius: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif; font-size: 2.4rem; font-weight: 700;
+    border: 3px solid var(--gold);
+    background: linear-gradient(135deg, var(--navy-light), var(--navy));
+    color: var(--gold-light); flex-shrink: 0;
+  }
+  .profile-info { flex: 1; }
+  .profile-name { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+  .profile-meta { display: flex; gap: 16px; color: var(--text-dim); font-size: 0.9rem; flex-wrap: wrap; }
+
+  /* ── EMPTY STATE ── */
+  .empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-dim); }
+  .empty-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .empty-state h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--cream); margin-bottom: .5rem; }
+  .empty-state p { font-size: 0.9rem; max-width: 300px; margin: 0 auto 1.5rem; }
+
+  /* ══════════════════════════════════════
+     STUDY / MOODLE PAGE
+  ══════════════════════════════════════ */
+  .study-layout {
+    display: grid; grid-template-columns: 280px 1fr;
+    min-height: calc(100vh - 68px);
+    max-width: 1400px; margin: 0 auto; padding: 2rem; gap: 24px;
+  }
+  /* Sidebar */
+  .study-sidebar {
+    display: flex; flex-direction: column; gap: 14px;
+  }
+  .sidebar-section-title {
+    font-size: 0.68rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text-dim); padding: 0 4px; margin-bottom: 2px;
+  }
+  .course-item {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 14px 16px; cursor: pointer; transition: all .2s; position: relative;
+  }
+  .course-item:hover { border-color: rgba(201,168,76,.4); transform: translateX(3px); }
+  .course-item.active { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+  .course-item.active::before {
+    content: ''; position: absolute; left: 0; top: 12px; bottom: 12px;
+    width: 3px; background: var(--gold); border-radius: 0 3px 3px 0;
+  }
+  .course-code { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--gold-dim); margin-bottom: 4px; }
+  .course-name { font-weight: 600; font-size: 0.88rem; margin-bottom: 8px; line-height: 1.3; }
+  .course-progress-bar { height: 4px; background: rgba(201,168,76,0.12); border-radius: 2px; overflow: hidden; }
+  .course-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-dim)); border-radius: 2px; transition: width .5s; }
+  .course-progress-text { font-size: 0.7rem; color: var(--text-dim); margin-top: 4px; }
+
+  .study-quick-links { display: flex; flex-direction: column; gap: 6px; }
+  .quick-link {
+    display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px;
+    cursor: pointer; font-size: 0.85rem; color: var(--text-dim); transition: all .2s;
+    border: 1px solid transparent;
+  }
+  .quick-link:hover { background: rgba(201,168,76,0.06); color: var(--cream); border-color: var(--border); }
+  .quick-link.active-link { background: rgba(201,168,76,0.08); color: var(--gold); border-color: var(--border); }
+
+  /* Main content */
+  .study-main { display: flex; flex-direction: column; gap: 20px; }
+  .study-topbar {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .study-topbar h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; }
+  .study-topbar h2 span { color: var(--gold); }
+  .study-tabs { display: flex; gap: 4px; }
+  .study-tab {
+    padding: 8px 16px; border-radius: 8px; border: 1px solid transparent;
+    background: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 500; color: var(--text-dim); transition: all .2s;
+  }
+  .study-tab:hover { color: var(--cream); }
+  .study-tab.active { background: rgba(201,168,76,0.1); border-color: var(--border); color: var(--gold); font-weight: 600; }
+
+  /* Announcement cards */
+  .announce-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    padding: 20px 24px; transition: all .2s;
+  }
+  .announce-card:hover { border-color: rgba(201,168,76,.35); }
+  .announce-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .announce-title { font-weight: 700; font-size: 0.95rem; }
+  .announce-date { font-size: 0.75rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; white-space: nowrap; }
+  .announce-body { font-size: 0.85rem; color: var(--text-dim); line-height: 1.6; }
+  .announce-author { font-size: 0.75rem; color: var(--gold-dim); margin-top: 8px; }
+
+  /* Material rows */
+  .material-row {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px; display: flex; align-items: center; gap: 16px; transition: all .2s;
+  }
+  .material-row:hover { border-color: rgba(201,168,76,.4); }
+  .material-icon {
+    width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .mat-pdf { background: rgba(224,92,92,0.12); }
+  .mat-video { background: rgba(92,130,224,0.12); }
+  .mat-zip { background: rgba(92,200,130,0.12); }
+  .mat-ppt { background: rgba(224,152,92,0.12); }
+  .material-info { flex: 1; min-width: 0; }
+  .material-name { font-weight: 600; font-size: 0.9rem; margin-bottom: 2px; }
+  .material-meta { font-size: 0.76rem; color: var(--text-dim); }
+  .material-week { font-size: 0.7rem; color: var(--gold-dim); background: rgba(201,168,76,0.08); padding: 2px 8px; border-radius: 50px; border: 1px solid rgba(201,168,76,.1); }
+  .btn-dl {
+    padding: 7px 16px; border-radius: 8px; border: 1px solid var(--border);
+    background: none; color: var(--gold); font-size: 0.8rem; font-weight: 600;
+    cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all .2s; white-space: nowrap;
+  }
+  .btn-dl:hover { background: rgba(201,168,76,0.1); }
+
+  /* Assignment rows */
+  .assign-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 24px; transition: all .2s;
+  }
+  .assign-card:hover { border-color: rgba(201,168,76,.35); }
+  .assign-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+  .assign-title { font-weight: 700; font-size: 0.95rem; }
+  .assign-status {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 50px;
+  }
+  .status-pending { background: rgba(224,152,92,0.15); color: #e09852; border: 1px solid rgba(224,152,92,0.25); }
+  .status-submitted { background: rgba(76,175,130,0.15); color: var(--success); border: 1px solid rgba(76,175,130,0.25); }
+  .status-graded { background: rgba(92,130,224,0.15); color: #90b4f8; border: 1px solid rgba(92,130,224,0.2); }
+  .status-late { background: rgba(224,92,92,0.15); color: #f08080; border: 1px solid rgba(224,92,92,0.2); }
+  .assign-desc { font-size: 0.84rem; color: var(--text-dim); line-height: 1.55; margin-bottom: 12px; }
+  .assign-footer { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .assign-meta { font-size: 0.76rem; color: var(--text-dim); }
+  .assign-meta b { color: var(--cream); }
+  .btn-submit {
+    margin-left: auto; padding: 8px 20px; border-radius: 8px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dim)); border: none;
+    color: var(--navy); font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; transition: all .2s;
+  }
+  .btn-submit:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(201,168,76,.35); }
+  .btn-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+  /* Grade badge */
+  .grade-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700;
+    color: var(--gold); background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    padding: 4px 12px; border-radius: 8px;
+  }
+
+  /* Study dashboard */
+  .study-dashboard-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px;
+  }
+  .dash-tile {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 18px; text-align: center;
+  }
+  .dash-tile .tile-icon { font-size: 1.8rem; margin-bottom: 8px; }
+  .dash-tile .tile-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--gold); }
+  .dash-tile .tile-label { font-size: 0.75rem; color: var(--text-dim); margin-top: 3px; }
+
+  .upcoming-grid { display: flex; flex-direction: column; gap: 8px; }
+  .upcoming-item {
+    display: flex; align-items: center; gap: 12px;
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .upcoming-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot-red { background: var(--danger); box-shadow: 0 0 6px rgba(224,92,92,.5); }
+  .dot-gold { background: var(--gold); box-shadow: 0 0 6px rgba(201,168,76,.5); }
+  .dot-blue { background: #5c82e0; box-shadow: 0 0 6px rgba(92,130,224,.5); }
+  .upcoming-name { flex: 1; font-size: 0.85rem; font-weight: 500; }
+  .upcoming-due { font-size: 0.75rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; }
+
+  /* ══════════════════════════════════════
+     ══════════════════════════════════════ */
+
+  /* ── ABOUT PAGE ── */
+  .about-page { max-width: 900px; margin: 3rem auto; padding: 0 2rem 4rem; }
+  .about-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 40px; margin-bottom: 24px; }
+  .about-card h2 { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold); margin-bottom: 1rem; }
+  .about-card p { color: var(--text-dim); line-height: 1.8; font-size: 0.95rem; }
+  .about-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-top: 2rem; }
+  .about-item { background: rgba(201,168,76,0.05); border: 1px solid var(--border); border-radius: 12px; padding: 20px; text-align: center; }
+  .about-item .icon { font-size: 2rem; margin-bottom: 8px; }
+  .about-item h4 { font-size: 0.85rem; font-weight: 600; color: var(--cream); }
+  .about-item p { font-size: 0.78rem; color: var(--text-dim); margin-top: 4px; }
+
+  /* ── LOGIN GATE ── */
+  .login-gate {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: calc(100vh - 68px); padding: 2rem; text-align: center;
+  }
+  .gate-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: var(--radius-lg); padding: 52px 48px;
+    max-width: 440px; width: 100%;
+    animation: fadeUp .5s ease forwards;
+    position: relative; overflow: hidden;
+  }
+  .gate-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dim));
+  }
+  .gate-icon {
+    width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 24px;
+    background: rgba(201,168,76,0.1); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 2rem;
+  }
+  .gate-card h2 { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; margin-bottom: 10px; }
+  .gate-card h2 span { color: var(--gold); }
+  .gate-card p { color: var(--text-dim); font-size: 0.92rem; line-height: 1.7; margin-bottom: 28px; }
+  .gate-btn-row { display: flex; flex-direction: column; gap: 12px; }
+  .gate-btn-row .btn-primary, .gate-btn-row .btn-secondary { width: 100%; border-radius: 10px; padding: 13px; font-size: 0.95rem; }
+
+  /* ── ROLE BADGE IN USER CHIP ── */
+  .role-pill {
+    font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+    padding: 2px 8px; border-radius: 50px;
+  }
+  .role-pill.admin { background: rgba(224,92,92,0.15); color: #f08080; border: 1px solid rgba(224,92,92,0.25); }
+  .role-pill.student { background: rgba(60,100,200,0.15); color: #90b4f8; border: 1px solid rgba(90,140,255,0.2); }
+  .role-pill.faculty { background: rgba(201,168,76,0.15); color: var(--gold-light); border: 1px solid var(--border); }
+
+  /* ── BLURRED PREVIEW ── */
+  .blurred-preview {
+    position: relative; margin-top: 2rem; border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .blurred-preview-inner {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px;
+    background: var(--card-bg); filter: blur(5px); pointer-events: none; user-select: none;
+  }
+  .preview-card {
+    background: rgba(17,34,64,0.9); border: 1px solid var(--border); border-radius: 10px;
+    padding: 14px; height: 90px;
+  }
+  .preview-line { height: 8px; border-radius: 4px; background: rgba(201,168,76,0.15); margin-bottom: 8px; }
+  .preview-line.short { width: 55%; }
+  .preview-line.shorter { width: 35%; }
+  .blurred-overlay {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, rgba(10,22,40,0.1) 0%, rgba(10,22,40,0.7) 100%);
+  }
+  .lock-badge {
+    background: var(--navy-mid); border: 1px solid var(--border); border-radius: 50px;
+    padding: 8px 20px; font-size: 0.8rem; color: var(--text-dim);
+    display: flex; align-items: center; gap: 7px;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media(max-width: 640px) {
+    header { padding: 0 1rem; }
+    nav { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .modal-body { padding: 20px; }
+    .dir-grid { grid-template-columns: 1fr; }
+    .hero { padding: 3rem 1.5rem 2rem; }
+  }
+
+  /* ── ID BADGE ── */
+  .id-badge {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
+    color: var(--gold-dim); letter-spacing: .08em;
+    background: rgba(201,168,76,0.06); padding: 2px 7px; border-radius: 4px;
+    border: 1px solid rgba(201,168,76,0.1);
+  }
+
+  /* ── VIEW TOGGLE ── */
+  .view-toggle { display: flex; gap: 4px; margin-left: auto; }
+  .view-btn {
+    width: 34px; height: 34px; border-radius: 8px;
+    border: 1px solid var(--border); background: none; cursor: pointer;
+    color: var(--text-dim); display: flex; align-items: center; justify-content: center;
+    transition: all .2s;
+  }
+  .view-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(201,168,76,0.08); }
+
+  /* ── LIST VIEW ── */
+  .dir-list { max-width: 1200px; margin: 2rem auto; padding: 0 2rem 4rem; display: none; flex-direction: column; gap: 8px; }
+  .dir-list.active { display: flex; }
+  .dir-grid.list-mode { display: none; }
+  .list-card {
+    background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px;
+    padding: 16px 20px; display: flex; align-items: center; gap: 14px;
+    transition: all .25s; animation: fadeUp .3s ease forwards; opacity: 0;
+  }
+  .list-card:hover { border-color: rgba(201,168,76,.4); transform: translateX(4px); }
+  .list-name { font-weight: 600; font-size: 0.95rem; min-width: 180px; }
+  .list-dept { color: var(--text-dim); font-size: 0.85rem; flex: 1; }
+  .list-year { color: var(--text-dim); font-size: 0.82rem; font-family: 'JetBrains Mono', monospace; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a class="logo" href="#" onclick="showPage('home')">
+    <div class="logo-emblem">CC</div>
+    <div class="logo-text">
+      <div class="logo-title">CampusConnect</div>
+      <div class="logo-sub">University Directory</div>
+    </div>
+  </a>
+  <nav>
+    <button onclick="showPage('home')" id="nav-home" class="active">Home</button>
+    <button onclick="showPage('students')" id="nav-students">Students</button>
+    <button onclick="showPage('faculty')" id="nav-faculty">Faculty</button>
+    <button onclick="showPage('study')" id="nav-study">Study</button>
+    <button onclick="showPage('about')" id="nav-about">About</button>
+  </nav>
+  <div class="header-actions" id="header-actions">
+    <button class="btn-sign outline" onclick="openAuth('login')">Sign In</button>
+    <button class="btn-sign fill" onclick="openAuth('signup')">Register</button>
+  </div>
+</header>
+
+<!-- TOAST -->
+<div id="toast">
+  <div class="toast-icon" id="toast-icon"></div>
+  <div class="toast-msg" id="toast-msg"></div>
+</div>
+
+<!-- ════════ HOME PAGE ════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge"><span></span> CampusConnect — Your Campus, Connected</div>
+    <h1>Knowledge.<br>Excellence.<br>Innovation.</h1>
+    <p>The official portal for your university community — connecting students, faculty, and staff in one seamless platform.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="showPage('students')">Explore Directory</button>
+      <button class="btn-secondary" onclick="openAuth('signup')">Join Community</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-item"><div class="stat-num" id="stat-students">0</div><div class="stat-label">Students</div></div>
+      <div class="stat-item"><div class="stat-num" id="stat-faculty">0</div><div class="stat-label">Faculty</div></div>
+      <div class="stat-item"><div class="stat-num">12+</div><div class="stat-label">Departments</div></div>
+      <div class="stat-item"><div class="stat-num">2024</div><div class="stat-label">Launched</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ STUDENTS PAGE ════════ -->
+<div class="page" id="page-students">
+  <div class="dir-header">
+    <div class="dir-title-row">
+      <div>
+        <div class="dir-title">Student <span>Directory</span></div>
+        <p style="color:var(--text-dim);font-size:.88rem;margin-top:4px;">Browse all registered university students</p>
+      </div>
+      <button class="btn-add-member" onclick="openAddModal('student')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add Student
+      </button>
+    </div>
+    <div class="controls-row">
+      <div class="search-box">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search by name, roll no, dept…" id="student-search" oninput="filterMembers('student')">
+      </div>
+      <button class="filter-btn active" onclick="setFilter('student','all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('student','BTech',this)">B.Tech</button>
+      <button class="filter-btn" onclick="setFilter('student','MTech',this)">M.Tech</button>
+      <button class="filter-btn" onclick="setFilter('student','PhD',this)">Ph.D</button>
+      <div class="view-toggle">
+        <button class="view-btn active" id="sgrid-btn" onclick="toggleView('student','grid')" title="Grid view">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/></svg>
+        </button>
+        <button class="view-btn" id="slist-btn" onclick="toggleView('student','list')" title="List view">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="dir-grid" id="student-grid"></div>
+  <div class="dir-list" id="student-list"></div>
+</div>
+
+<!-- ════════ FACULTY PAGE ════════ -->
+<div class="page" id="page-faculty">
+  <div class="dir-header">
+    <div class="dir-title-row">
+      <div>
+        <div class="dir-title">Faculty <span>Directory</span></div>
+        <p style="color:var(--text-dim);font-size:.88rem;margin-top:4px;">Professors, Associate Professors & Research Staff</p>
+      </div>
+      <button class="btn-add-member" onclick="openAddModal('professor')">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        Add Faculty
+      </button>
+    </div>
+    <div class="controls-row">
+      <div class="search-box">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search by name, department, specialization…" id="faculty-search" oninput="filterMembers('faculty')">
+      </div>
+      <button class="filter-btn active" onclick="setFilter('faculty','all',this)">All</button>
+      <button class="filter-btn" onclick="setFilter('faculty','CSE',this)">CSE</button>
+      <button class="filter-btn" onclick="setFilter('faculty','EE',this)">EE</button>
+      <button class="filter-btn" onclick="setFilter('faculty','ME',this)">ME</button>
+      <button class="filter-btn" onclick="setFilter('faculty','Physics',this)">Physics</button>
+      <div class="view-toggle">
+        <button class="view-btn active" id="fgrid-btn" onclick="toggleView('faculty','grid')">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5v-3zm8 0A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5v-3zm-8 8A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5v-3zm8 0A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5v-3z"/></svg>
+        </button>
+        <button class="view-btn" id="flist-btn" onclick="toggleView('faculty','list')">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="dir-grid" id="faculty-grid"></div>
+  <div class="dir-list" id="faculty-list"></div>
+</div>
+
+<!-- ════════ STUDY PAGE ════════ -->
+<div class="page" id="page-study">
+  <div class="study-layout">
+    <!-- Sidebar -->
+    <aside class="study-sidebar">
+      <div class="sidebar-section-title">📚 My Courses</div>
+      <div id="course-sidebar"></div>
+      <div class="sidebar-section-title" style="margin-top:10px;">⚡ Quick Access</div>
+      <div class="study-quick-links">
+        <div class="quick-link active-link" onclick="studyView('dashboard')">
+          <span>🏠</span> Dashboard
+        </div>
+        <div class="quick-link" onclick="studyView('calendar')">
+          <span>📅</span> Academic Calendar
+        </div>
+        <div class="quick-link" onclick="studyView('grades')">
+          <span>📊</span> My Grades
+        </div>
+        <div class="quick-link" onclick="studyView('forum')">
+          <span>💬</span> Discussion Forum
+        </div>
+      </div>
+    </aside>
+    <!-- Main Panel -->
+    <main class="study-main" id="study-main-panel"></main>
+  </div>
+</div>
+
+      <!-- ════════ ABOUT PAGE ════════ -->
+<div class="page" id="page-about">
+  <div class="about-page">
+    <div class="about-card">
+      <h2>About CampusConnect</h2>
+      <p>CampusConnect is a modern university management and directory platform — bringing together students, faculty, research, and administration in one beautifully designed, secure portal accessible from anywhere.</p>
+      <div class="about-grid">
+        <div class="about-item"><div class="icon">🎓</div><h4>Academic Excellence</h4><p>Top-tier engineering & science programs</p></div>
+        <div class="about-item"><div class="icon">🔬</div><h4>Research</h4><p>Cutting-edge research across disciplines</p></div>
+        <div class="about-item"><div class="icon">🏛️</div><h4>Est. 2024</h4><p>Modern university platform</p></div>
+        <div class="about-item"><div class="icon">🌍</div><h4>Global Connect</h4><p>International collaborations & exchange</p></div>
+        <div class="about-item"><div class="icon">💡</div><h4>Innovation</h4><p>Incubation & startup ecosystem</p></div>
+        <div class="about-item"><div class="icon">📍</div><h4>University Campus</h4><p>Your City, Your Campus</p></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <h2>Departments</h2>
+      <p style="margin-bottom:1rem;">CampusConnect supports programs across diverse engineering and science disciplines:</p>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        ${['Computer Science & Engg.','Electrical Engineering','Mechanical Engineering','Civil Engineering','Chemical Engineering','Physics','Chemistry','Mathematics','Humanities & Social Sciences','Material Science','Metallurgical Engg.','Earthquake Engg.'].map(d=>`<span class="tag" style="font-size:.82rem;padding:6px 14px;">${d}</span>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ LOGIN GATE (shared, injected dynamically) ════════ -->
+<div id="login-gate-students" class="login-gate" style="display:none;">
+  <div class="gate-card">
+    <div class="gate-icon">🔒</div>
+    <h2>Student <span>Directory</span></h2>
+    <p>Sign in to your CampusConnect account to browse the full student directory, view contact details, CGPA, and research information.</p>
+    <div class="gate-btn-row">
+      <button class="btn-primary" onclick="openAuth('login'); pendingPage='students'">Sign In to View</button>
+      <button class="btn-secondary" onclick="openAuth('signup'); pendingPage='students'">Create Account</button>
+    </div>
+    <div class="blurred-preview">
+      <div class="blurred-preview-inner">
+        ${[0,1,2,3,4,5].map(()=>`<div class="preview-card"><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-line shorter"></div></div>`).join('')}
+      </div>
+      <div class="blurred-overlay">
+        <div class="lock-badge">🔐 Login required to view records</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="login-gate-faculty" class="login-gate" style="display:none;">
+  <div class="gate-card">
+    <div class="gate-icon">🎓</div>
+    <h2>Faculty <span>Directory</span></h2>
+    <p>Sign in to access the faculty directory, view professor profiles, specializations, office locations, and contact information.</p>
+    <div class="gate-btn-row">
+      <button class="btn-primary" onclick="openAuth('login'); pendingPage='faculty'">Sign In to View</button>
+      <button class="btn-secondary" onclick="openAuth('signup'); pendingPage='faculty'">Create Account</button>
+    </div>
+    <div class="blurred-preview">
+      <div class="blurred-preview-inner">
+        ${[0,1,2,3,4,5].map(()=>`<div class="preview-card"><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-line shorter"></div></div>`).join('')}
+      </div>
+      <div class="blurred-overlay">
+        <div class="lock-badge">🔐 Login required to view records</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="login-gate-study" class="login-gate" style="display:none;">
+  <div class="gate-card">
+    <div class="gate-icon">📚</div>
+    <h2>Campus <span>Study Portal</span></h2>
+    <p>Access your enrolled courses, lecture materials, assignments, and grades. Sign in with your CampusConnect credentials to continue.</p>
+    <div class="gate-btn-row">
+      <button class="btn-primary" onclick="openAuth('login'); pendingPage='study'">Sign In to Study Portal</button>
+      <button class="btn-secondary" onclick="openAuth('signup'); pendingPage='study'">Create Account</button>
+    </div>
+    <div class="blurred-preview">
+      <div class="blurred-preview-inner">
+        ${[0,1,2,3,4,5].map(()=>`<div class="preview-card"><div class="preview-line"></div><div class="preview-line short"></div><div class="preview-line shorter"></div></div>`).join('')}
+      </div>
+      <div class="blurred-overlay"><div class="lock-badge">🔐 Login required to access courses</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ ADD MEMBER MODAL ════════ -->
+<div class="modal-overlay" id="add-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="add-modal-title">Add <span>Member</span></div>
+      <button class="modal-close" onclick="closeModal('add-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid" id="add-form-fields"></div>
+      <button class="form-submit" onclick="submitMember()">Save to Directory</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════ AUTH MODAL ════════ -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal" style="max-width:440px;">
+    <div class="modal-header">
+      <div class="modal-title" id="auth-title">Welcome <span>Back</span></div>
+      <button class="modal-close" onclick="closeModal('auth-modal')">✕</button>
+    </div>
+    <div class="modal-body" style="padding-top:16px;">
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="auth-tab" id="tab-signup" onclick="switchAuthTab('signup')">Register</button>
+      </div>
+      <div id="auth-form"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════
+//  STATE
+// ══════════════════════════════════
+let members = JSON.parse(localStorage.getItem('cc_members') || '[]');
+let currentUser = JSON.parse(localStorage.getItem('cc_user') || 'null');
+let users = JSON.parse(localStorage.getItem('cc_users') || '[]');
+let currentAddType = 'student';
+let studentFilter = 'all';
+let facultyFilter = 'all';
+let studentView = 'grid';
+let facultyView = 'grid';
+
+// ── Seed data if empty ──
+if (members.length === 0) {
+  members = [
+    { id:'2201001', type:'student', name:'Aryan Sharma', roll:'2201CS001', dept:'Computer Science & Engg.', program:'BTech', year:'3rd Year', email:'aryan.cs22@university.edu', phone:'+91 98765 43210', hostel:'Block A', cgpa:'9.12', research:'Machine Learning', joined:'2022' },
+    { id:'2201002', type:'student', name:'Priya Verma', roll:'2201EE003', dept:'Electrical Engineering', program:'BTech', year:'2nd Year', email:'priya.ee23@university.edu', phone:'+91 87654 32109', hostel:'Block B', cgpa:'8.85', research:'Power Electronics', joined:'2023' },
+    { id:'2201003', type:'student', name:'Rahul Kumar', roll:'2201ME007', dept:'Mechanical Engineering', program:'MTech', year:'1st Year', email:'rahul.me24@university.edu', phone:'+91 76543 21098', hostel:'Block C', cgpa:'8.50', research:'CFD & Thermal', joined:'2024' },
+    { id:'2201004', type:'student', name:'Sneha Patel', roll:'2301CS012', dept:'Computer Science & Engg.', program:'PhD', year:'2nd Year', email:'sneha.cs23@university.edu', phone:'+91 65432 10987', hostel:'Block A', cgpa:'9.45', research:'Deep Learning, NLP', joined:'2023' },
+    { id:'2201005', type:'student', name:'Amit Singh', roll:'2201CE005', dept:'Civil Engineering', program:'BTech', year:'4th Year', email:'amit.ce21@university.edu', phone:'+91 54321 09876', hostel:'Block D', cgpa:'7.90', research:'Structural Analysis', joined:'2021' },
+    { id:'F001', type:'professor', name:'Prof. Rajesh Gupta', empId:'CC-F001', dept:'Computer Science & Engg.', designation:'Professor', specialization:'Algorithms & Theory', email:'rgupta@university.edu', phone:'+91 44000 11001', office:'CS-301', experience:'18 yrs', phd:'MIT', joined:'2010' },
+    { id:'F002', type:'professor', name:'Dr. Meena Rani', empId:'CC-F002', dept:'Physics', designation:'Associate Professor', specialization:'Condensed Matter Physics', email:'meena@university.edu', phone:'+91 44000 11002', office:'PH-105', experience:'12 yrs', phd:'Stanford', joined:'2014' },
+    { id:'F003', type:'professor', name:'Prof. Suresh Nair', empId:'CC-F003', dept:'Electrical Engineering', designation:'Professor', specialization:'Signal Processing, VLSI', email:'snair@university.edu', phone:'+91 44000 11003', office:'EE-201', experience:'22 yrs', phd:'Cambridge', joined:'2009' },
+    { id:'F004', type:'professor', name:'Dr. Anita Joshi', empId:'CC-F004', dept:'Mathematics', designation:'Assistant Professor', specialization:'Applied Mathematics, Control', email:'ajoshi@university.edu', phone:'+91 44000 11004', office:'MA-102', experience:'7 yrs', phd:'Oxford', joined:'2019' },
+  ];
+  saveMembers();
+}
+
+function saveMembers() {
+  localStorage.setItem('cc_members', JSON.stringify(members));
+  updateStats();
+}
+
+// ══════════════════════════════════
+//  NAVIGATION
+// ══════════════════════════════════
+let pendingPage = null;
+const PROTECTED = ['students', 'faculty', 'study'];
+
+function getGateId(name) {
+  return `login-gate-${name}`;
+}
+
+function showPage(name) {
+  // Guard protected pages
+  if (PROTECTED.includes(name) && !currentUser) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById('page-' + name).classList.add('active');
+    const btn = document.getElementById('nav-' + name);
+    if (btn) btn.classList.add('active');
+    // For dir pages, hide content + show gate inline in page
+    if (name === 'students' || name === 'faculty') {
+      const gridId = name === 'students' ? 'student-grid' : 'faculty-grid';
+      const listId = name === 'students' ? 'student-list' : 'faculty-list';
+      const hdr = document.querySelector(`#page-${name} .dir-header`);
+      document.getElementById(gridId).style.display = 'none';
+      document.getElementById(listId).style.display = 'none';
+      if (hdr) hdr.style.display = 'none';
+    }
+    if (name === 'study') {
+      const sl = document.querySelector('#page-study .study-layout');
+      if (sl) sl.style.display = 'none';
+    }
+    document.getElementById(getGateId(name)).style.display = 'flex';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const btn = document.getElementById('nav-' + name);
+  if (btn) btn.classList.add('active');
+
+  // Restore gated pages
+  PROTECTED.forEach(p => {
+    const gate = document.getElementById(getGateId(p));
+    if (gate) gate.style.display = 'none';
+  });
+
+  if (name === 'students' || name === 'faculty') {
+    const gridId = name === 'students' ? 'student-grid' : 'faculty-grid';
+    const listId = name === 'students' ? 'student-list' : 'faculty-list';
+    const hdr = document.querySelector(`#page-${name} .dir-header`);
+    document.getElementById(gridId).style.display = '';
+    document.getElementById(listId).style.display = '';
+    if (hdr) hdr.style.display = '';
+  }
+  if (name === 'study') {
+    const sl = document.querySelector('#page-study .study-layout');
+    if (sl) sl.style.display = '';
+    renderStudy();
+  }
+
+  if (name === 'students') renderDirectory('student');
+  if (name === 'faculty') renderDirectory('faculty');
+  if (name === 'home') updateStats();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ══════════════════════════════════
+//  STUDY / MOODLE DATA & RENDER
+// ══════════════════════════════════
+const courses = [
+  {
+    code: 'CS301', name: 'Design & Analysis of Algorithms', prof: 'Prof. Rajesh Gupta', credits: 4, progress: 68,
+    announcements: [
+      { title: 'Quiz 3 Scheduled', date: 'May 18, 2026', body: 'Quiz 3 covering Dynamic Programming and Graph Algorithms will be held in LT-3 at 9:00 AM. Bring your student ID.', author: 'Prof. Rajesh Gupta' },
+      { title: 'Assignment 4 Released', date: 'May 14, 2026', body: 'Assignment 4 on NP-Completeness is now available in the Materials section. Due date: May 25, 2026.', author: 'Prof. Rajesh Gupta' },
+      { title: 'Mid-Sem Results Uploaded', date: 'May 5, 2026', body: 'Mid-semester results have been uploaded to the Grades section. Students wishing to contest marks can meet during office hours.', author: 'Course TA' },
+    ],
+    materials: [
+      { name: 'Lecture 18 – NP Completeness.pdf', type: 'pdf', size: '2.4 MB', week: 'Week 9' },
+      { name: 'Lecture 17 – Dynamic Programming.pdf', type: 'pdf', size: '1.8 MB', week: 'Week 8' },
+      { name: 'Tutorial Sheet 6 – Graphs.pdf', type: 'pdf', size: '640 KB', week: 'Week 7' },
+      { name: 'DAA Lecture Recording – Week 8.mp4', type: 'video', size: '412 MB', week: 'Week 8' },
+      { name: 'Reference Slides – CLRS Ch 15.ppt', type: 'ppt', size: '5.1 MB', week: 'Week 8' },
+      { name: 'Assignment 3 Solutions.zip', type: 'zip', size: '1.1 MB', week: 'Week 7' },
+    ],
+    assignments: [
+      { title: 'Assignment 4: NP-Completeness Proofs', desc: 'Prove NP-completeness of 3 given problems using reduction from known NP-complete problems. Submit a PDF report.', due: 'May 25, 2026', marks: 20, status: 'pending' },
+      { title: 'Assignment 3: Graph Algorithms', desc: 'Implement Bellman-Ford and Floyd-Warshall. Analyse time complexity on given inputs.', due: 'May 10, 2026', marks: 20, status: 'submitted', grade: '18/20' },
+      { title: 'Assignment 2: Divide & Conquer', desc: 'Solve 5 problems on D&C approach including merge sort variants and matrix multiplication.', due: 'Apr 22, 2026', marks: 20, status: 'graded', grade: '17/20' },
+    ]
+  },
+  {
+    code: 'CS302', name: 'Operating Systems', prof: 'Dr. Meena Rani', credits: 4, progress: 55,
+    announcements: [
+      { title: 'Lab Assignment 3 Due Tomorrow', date: 'May 15, 2026', body: 'Lab assignment on process synchronisation using semaphores is due tomorrow at midnight. Submit via this portal.', author: 'Dr. Meena Rani' },
+      { title: 'Guest Lecture on Linux Kernel', date: 'May 8, 2026', body: 'A guest lecture by Dr. Srikumar from Red Hat will be held on May 20. Attendance is mandatory for all enrolled students.', author: 'Dr. Meena Rani' },
+    ],
+    materials: [
+      { name: 'Lecture 14 – Virtual Memory.pdf', type: 'pdf', size: '3.1 MB', week: 'Week 7' },
+      { name: 'Lab Manual – Process Sync.pdf', type: 'pdf', size: '900 KB', week: 'Week 7' },
+      { name: 'OS Concepts – Silberschatz Ch 8.pdf', type: 'pdf', size: '7.2 MB', week: 'Reference' },
+      { name: 'Lecture Recording – Virtual Mem.mp4', type: 'video', size: '380 MB', week: 'Week 7' },
+    ],
+    assignments: [
+      { title: 'Lab 3: Process Synchronisation', desc: 'Implement producer-consumer problem using semaphores and mutexes in C. Submit source code + report.', due: 'May 16, 2026', marks: 15, status: 'pending' },
+      { title: 'Lab 2: CPU Scheduling Simulation', desc: 'Simulate FCFS, SJF and Round Robin algorithms. Compare performance metrics.', due: 'May 1, 2026', marks: 15, status: 'graded', grade: '14/15' },
+    ]
+  },
+  {
+    code: 'MA201', name: 'Probability & Statistics', prof: 'Dr. Anita Joshi', credits: 3, progress: 80,
+    announcements: [
+      { title: 'End-Sem Syllabus Announced', date: 'May 12, 2026', body: 'The end-semester examination will cover Chapters 6–10. A revision session is scheduled for May 28 at 10 AM in LT-1.', author: 'Dr. Anita Joshi' },
+    ],
+    materials: [
+      { name: 'Chapter 10 – Hypothesis Testing.pdf', type: 'pdf', size: '2.0 MB', week: 'Week 10' },
+      { name: 'Chapter 9 – Regression Analysis.pdf', type: 'pdf', size: '1.6 MB', week: 'Week 9' },
+      { name: 'Practice Problems Set 5.pdf', type: 'pdf', size: '750 KB', week: 'Week 9' },
+      { name: 'Stats Tutorial – R Language.zip', type: 'zip', size: '3.3 MB', week: 'Week 8' },
+    ],
+    assignments: [
+      { title: 'Assignment 5: Hypothesis Testing', desc: 'Solve 8 problems on Z-test, T-test and Chi-square tests. Show working clearly.', due: 'May 22, 2026', marks: 15, status: 'pending' },
+      { title: 'Assignment 4: Regression', desc: 'Fit linear regression to provided dataset and analyse residuals.', due: 'May 7, 2026', marks: 15, status: 'graded', grade: '13/15' },
+    ]
+  },
+  {
+    code: 'HS101', name: 'Technical Writing & Communication', prof: 'Dr. S. Bhattacharya', credits: 2, progress: 90,
+    announcements: [
+      { title: 'Final Report Submission', date: 'May 10, 2026', body: 'Submit your final technical report (min 12 pages) on the portal. Both PDF and Word format accepted.', author: 'Dr. S. Bhattacharya' },
+    ],
+    materials: [
+      { name: 'Module 5 – Research Paper Writing.pdf', type: 'pdf', size: '1.2 MB', week: 'Week 10' },
+      { name: 'IEEE Template.zip', type: 'zip', size: '450 KB', week: 'Week 10' },
+      { name: 'Slides – Presentation Skills.ppt', type: 'ppt', size: '4.8 MB', week: 'Week 9' },
+    ],
+    assignments: [
+      { title: 'Final Technical Report', desc: 'Write a 12-page technical report on your chosen engineering topic following IEEE format.', due: 'May 20, 2026', marks: 40, status: 'submitted' },
+    ]
+  },
+];
+
+let activeCourse = 0;
+let activeStudyTab = 'announcements';
+let activeStudyView = 'dashboard';
+
+function renderStudy() {
+  renderCourseSidebar();
+  studyView('dashboard');
+}
+
+function renderCourseSidebar() {
+  const el = document.getElementById('course-sidebar');
+  el.innerHTML = courses.map((c, i) => `
+    <div class="course-item ${i === activeCourse ? 'active' : ''}" onclick="selectCourse(${i})">
+      <div class="course-code">${c.code}</div>
+      <div class="course-name">${c.name}</div>
+      <div class="course-progress-bar"><div class="course-progress-fill" style="width:${c.progress}%"></div></div>
+      <div class="course-progress-text">${c.progress}% complete</div>
+    </div>`).join('');
+}
+
+function selectCourse(i) {
+  activeCourse = i;
+  activeStudyView = 'course';
+  renderCourseSidebar();
+  studyView('course');
+}
+
+function studyView(view) {
+  activeStudyView = view;
+  document.querySelectorAll('.quick-link').forEach(l => l.classList.remove('active-link'));
+  const main = document.getElementById('study-main-panel');
+
+  if (view === 'dashboard') {
+    document.querySelector('.quick-link').classList.add('active-link');
+    const pending = courses.flatMap(c => c.assignments.filter(a => a.status === 'pending').map(a => ({ ...a, course: c.code })));
+    main.innerHTML = `
+      <div class="study-topbar">
+        <div><h2>My <span>Dashboard</span></h2><p style="color:var(--text-dim);font-size:.83rem;margin-top:3px;">Welcome back, ${currentUser?.name || 'Student'}</p></div>
+        <div style="font-size:.8rem;color:var(--text-dim);font-family:'JetBrains Mono',monospace;">${new Date().toDateString()}</div>
+      </div>
+      <div class="study-dashboard-grid">
+        <div class="dash-tile"><div class="tile-icon">📚</div><div class="tile-num">${courses.length}</div><div class="tile-label">Enrolled Courses</div></div>
+        <div class="dash-tile"><div class="tile-icon">📝</div><div class="tile-num">${pending.length}</div><div class="tile-label">Pending Tasks</div></div>
+        <div class="dash-tile"><div class="tile-icon">✅</div><div class="tile-num">${courses.flatMap(c=>c.assignments).filter(a=>a.status==='graded').length}</div><div class="tile-label">Graded</div></div>
+        <div class="dash-tile"><div class="tile-icon">🎯</div><div class="tile-num">${Math.round(courses.reduce((s,c)=>s+c.progress,0)/courses.length)}%</div><div class="tile-label">Avg Progress</div></div>
+      </div>
+      <div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;">⚠️ Upcoming Deadlines</div>
+        <div class="upcoming-grid">
+          ${pending.map((a,i)=>`<div class="upcoming-item">
+            <div class="upcoming-dot ${i===0?'dot-red':i===1?'dot-gold':'dot-blue'}"></div>
+            <div class="upcoming-name"><b>${a.course}</b> · ${a.title}</div>
+            <div class="upcoming-due">Due: ${a.due}</div>
+          </div>`).join('')}
+          ${pending.length===0?'<div class="upcoming-item" style="color:var(--success);">✓ No pending assignments!</div>':''}
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);margin-bottom:10px;">📢 Latest Announcements</div>
+        ${courses.flatMap(c=>c.announcements.slice(0,1).map(a=>({...a,courseName:c.code}))).slice(0,4).map(a=>`
+          <div class="announce-card" style="margin-bottom:10px;">
+            <div class="announce-header"><div class="announce-title">${a.title}</div><div class="announce-date">${a.date}</div></div>
+            <div class="announce-body">${a.body.slice(0,120)}…</div>
+            <div class="announce-author">📘 ${a.courseName} · ${a.author}</div>
+          </div>`).join('')}
+      </div>`;
+  } else if (view === 'course') {
+    const c = courses[activeCourse];
+    main.innerHTML = `
+      <div class="study-topbar">
+        <div>
+          <div style="font-size:.72rem;color:var(--text-dim);margin-bottom:4px;">📘 ${c.code} · ${c.credits} Credits · ${c.prof}</div>
+          <h2>${c.name.split(' ').slice(0,3).join(' ')} <span>${c.name.split(' ').slice(3).join(' ')}</span></h2>
+        </div>
+        <div class="study-tabs">
+          <button class="study-tab ${activeStudyTab==='announcements'?'active':''}" onclick="switchStudyTab('announcements')">📢 Announcements</button>
+          <button class="study-tab ${activeStudyTab==='materials'?'active':''}" onclick="switchStudyTab('materials')">📁 Materials</button>
+          <button class="study-tab ${activeStudyTab==='assignments'?'active':''}" onclick="switchStudyTab('assignments')">📝 Assignments</button>
+        </div>
+      </div>
+      <div id="study-tab-content"></div>`;
+    renderStudyTab();
+  } else if (view === 'grades') {
+    main.innerHTML = `
+      <div class="study-topbar"><h2>My <span>Grades</span></h2></div>
+      ${courses.map(c=>`
+        <div class="announce-card">
+          <div class="announce-header"><div class="announce-title">${c.code} — ${c.name}</div><div class="grade-badge">${c.progress >= 80 ? 'A' : c.progress >= 65 ? 'B' : 'C'}</div></div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+            ${c.assignments.filter(a=>a.grade).map(a=>`
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,168,76,.07);">
+                <div style="flex:1;font-size:.86rem;">${a.title}</div>
+                <div class="assign-status status-graded">${a.status}</div>
+                <div class="grade-badge">${a.grade}</div>
+              </div>`).join('')}
+            ${c.assignments.filter(a=>!a.grade).map(a=>`
+              <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(201,168,76,.07);">
+                <div style="flex:1;font-size:.86rem;">${a.title}</div>
+                <div class="assign-status status-${a.status}">${a.status}</div>
+                <div style="color:var(--text-dim);font-size:.82rem;">—</div>
+              </div>`).join('')}
+          </div>
+        </div>`).join('')}`;
+  } else if (view === 'calendar') {
+    main.innerHTML = `
+      <div class="study-topbar"><h2>Academic <span>Calendar</span></h2></div>
+      ${[
+        { date:'May 18', label:'Quiz 3 – CS301', type:'dot-red' },
+        { date:'May 20', label:'Guest Lecture – OS (CS302)', type:'dot-blue' },
+        { date:'May 22', label:'Assignment 5 Due – MA201', type:'dot-gold' },
+        { date:'May 25', label:'Assignment 4 Due – CS301', type:'dot-gold' },
+        { date:'May 28', label:'Revision Session – MA201', type:'dot-blue' },
+        { date:'Jun 1–15', label:'End Semester Examinations', type:'dot-red' },
+        { date:'Jun 20', label:'Results Declaration', type:'dot-blue' },
+      ].map(e=>`<div class="upcoming-item"><div class="upcoming-dot ${e.type}"></div><div class="upcoming-name">${e.label}</div><div class="upcoming-due">${e.date}</div></div>`).join('')}`;
+  } else if (view === 'forum') {
+    main.innerHTML = `
+      <div class="study-topbar"><h2>Discussion <span>Forum</span></h2></div>
+      ${[
+        { course:'CS301', topic:'Doubt: Reduction from 3-SAT to Vertex Cover', replies:5, author:'Aryan Sharma', time:'2h ago', hot:true },
+        { course:'CS302', topic:'Lab 3 – Semaphore implementation seg fault', replies:8, author:'Priya Verma', time:'4h ago', hot:true },
+        { course:'MA201', topic:'Clarification on T-test vs Z-test conditions', replies:3, author:'Rahul Kumar', time:'1d ago', hot:false },
+        { course:'HS101', topic:'Final report – can we choose IoT as topic?', replies:2, author:'Sneha Patel', time:'2d ago', hot:false },
+      ].map(f=>`
+        <div class="announce-card" style="margin-bottom:10px;cursor:pointer;">
+          <div class="announce-header">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="tag">${f.course}</span>
+              ${f.hot?'<span style="font-size:.68rem;color:#e09852;background:rgba(224,152,92,.1);border:1px solid rgba(224,152,92,.2);padding:2px 8px;border-radius:50px;">🔥 Hot</span>':''}
+              <div class="announce-title">${f.topic}</div>
+            </div>
+            <div style="white-space:nowrap;font-size:.75rem;color:var(--text-dim);">${f.time}</div>
+          </div>
+          <div style="display:flex;gap:16px;margin-top:8px;font-size:.78rem;color:var(--text-dim);">
+            <span>👤 ${f.author}</span><span>💬 ${f.replies} replies</span>
+          </div>
+        </div>`).join('')}`;
+  }
+}
+
+function switchStudyTab(tab) {
+  activeStudyTab = tab;
+  document.querySelectorAll('.study-tab').forEach(t => {
+    t.classList.toggle('active', t.textContent.toLowerCase().includes(tab));
+  });
+  renderStudyTab();
+}
+
+function renderStudyTab() {
+  const c = courses[activeCourse];
+  const el = document.getElementById('study-tab-content');
+  if (!el) return;
+  if (activeStudyTab === 'announcements') {
+    el.innerHTML = c.announcements.map(a => `
+      <div class="announce-card">
+        <div class="announce-header"><div class="announce-title">${a.title}</div><div class="announce-date">${a.date}</div></div>
+        <div class="announce-body">${a.body}</div>
+        <div class="announce-author">— ${a.author}</div>
+      </div>`).join('');
+  } else if (activeStudyTab === 'materials') {
+    const icons = { pdf:'📄', video:'🎬', zip:'🗜️', ppt:'📊' };
+    const classes = { pdf:'mat-pdf', video:'mat-video', zip:'mat-zip', ppt:'mat-ppt' };
+    el.innerHTML = c.materials.map(m => `
+      <div class="material-row">
+        <div class="material-icon ${classes[m.type]}">${icons[m.type]}</div>
+        <div class="material-info">
+          <div class="material-name">${m.name}</div>
+          <div class="material-meta">${m.size} · ${m.type.toUpperCase()}</div>
+        </div>
+        <span class="material-week">${m.week}</span>
+        <button class="btn-dl" onclick="showToast('success','📥','Download started: ${m.name}')">↓ Download</button>
+      </div>`).join('');
+  } else if (activeStudyTab === 'assignments') {
+    el.innerHTML = c.assignments.map(a => `
+      <div class="assign-card">
+        <div class="assign-top">
+          <div class="assign-title">${a.title}</div>
+          <span class="assign-status status-${a.status}">${a.status}</span>
+        </div>
+        <div class="assign-desc">${a.desc}</div>
+        <div class="assign-footer">
+          <div class="assign-meta">Due: <b>${a.due}</b></div>
+          <div class="assign-meta">Max Marks: <b>${a.marks}</b></div>
+          ${a.grade ? `<div class="grade-badge">${a.grade}</div>` : ''}
+          ${a.status === 'pending' ? `<button class="btn-submit" onclick="showToast('success','📤','Assignment submitted!')">Submit</button>` : ''}
+        </div>
+      </div>`).join('');
+  }
+}
+
+// ══════════════════════════════════
+//  STATS
+// ══════════════════════════════════
+function updateStats() {
+  const students = members.filter(m => m.type === 'student').length;
+  const faculty = members.filter(m => m.type === 'professor').length;
+  animCount('stat-students', students);
+  animCount('stat-faculty', faculty);
+}
+
+function animCount(id, target) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let current = 0;
+  const step = Math.ceil(target / 30);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.textContent = current + '+';
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+// ══════════════════════════════════
+//  RENDER DIRECTORY
+// ══════════════════════════════════
+function renderDirectory(type) {
+  const isStudent = type === 'student';
+  const query = document.getElementById(isStudent ? 'student-search' : 'faculty-search').value.toLowerCase();
+  const filter = isStudent ? studentFilter : facultyFilter;
+  const view = isStudent ? studentView : facultyView;
+  const gridEl = document.getElementById(isStudent ? 'student-grid' : 'faculty-grid');
+  const listEl = document.getElementById(isStudent ? 'student-list' : 'faculty-list');
+
+  let filtered = members.filter(m => m.type === (isStudent ? 'student' : 'professor'));
+
+  if (filter !== 'all') {
+    filtered = filtered.filter(m =>
+      (m.program && m.program.includes(filter)) ||
+      (m.dept && m.dept.includes(filter)) ||
+      (m.designation && m.designation.includes(filter))
+    );
+  }
+  if (query) {
+    filtered = filtered.filter(m =>
+      m.name.toLowerCase().includes(query) ||
+      (m.roll || '').toLowerCase().includes(query) ||
+      (m.empId || '').toLowerCase().includes(query) ||
+      (m.dept || '').toLowerCase().includes(query) ||
+      (m.specialization || '').toLowerCase().includes(query) ||
+      (m.research || '').toLowerCase().includes(query)
+    );
+  }
+
+  // Grid
+  if (view === 'grid') {
+    gridEl.classList.remove('list-mode');
+    listEl.classList.remove('active');
+    if (filtered.length === 0) {
+      gridEl.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+        <div class="empty-icon">🔍</div>
+        <h3>No results found</h3>
+        <p>Try a different search or filter, or add a new ${type}.</p>
+        <button class="btn-primary" onclick="openAddModal('${type}')">+ Add ${type === 'student' ? 'Student' : 'Faculty'}</button>
+      </div>`;
+    } else {
+      gridEl.innerHTML = filtered.map((m, i) => cardHTML(m, i)).join('');
+    }
+  } else {
+    gridEl.classList.add('list-mode');
+    listEl.classList.add('active');
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><h3>No results found</h3><p>Try different terms.</p></div>`;
+    } else {
+      listEl.innerHTML = filtered.map((m, i) => listCardHTML(m, i)).join('');
+    }
+  }
+}
+
+function cardHTML(m, i) {
+  const initials = m.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+  const roleClass = m.type === 'student' ? 'role-student' : 'role-professor';
+  const avatarClass = m.type === 'student' ? 'avatar-student' : 'avatar-professor';
+  const roleLabel = m.type === 'student' ? (m.program || 'Student') : (m.designation || 'Faculty');
+  const primaryInfo = m.type === 'student'
+    ? `<div class="detail-row"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>${m.roll || '—'}</span></div>`
+    : `<div class="detail-row"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg><span>${m.empId || '—'}</span></div>`;
+  const extraInfo = m.type === 'student'
+    ? `<div class="detail-row"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span>${m.year || '—'} &nbsp;•&nbsp; CGPA: ${m.cgpa || '—'}</span></div>`
+    : `<div class="detail-row"><svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg><span>${m.experience || '—'} experience</span></div>`;
+  const tags = m.type === 'student'
+    ? [m.program, m.hostel].filter(Boolean)
+    : [m.dept?.split(' ')[0], m.phd ? 'PhD: '+m.phd : ''].filter(Boolean);
+
+  return `<div class="member-card" style="animation-delay:${i*0.05}s">
+    <div class="card-top">
+      <div class="member-avatar ${avatarClass}">${initials}</div>
+      <div class="card-info">
+        <div class="member-name">${m.name}</div>
+        <span class="member-role ${roleClass}">${roleLabel}</span>
+      </div>
+    </div>
+    <div class="card-details">
+      <div class="detail-row">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>${m.dept || '—'}</span>
+      </div>
+      ${primaryInfo}
+      <div class="detail-row">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span>${m.email || '—'}</span>
+      </div>
+      ${extraInfo}
+    </div>
+    <div class="card-footer">
+      ${tags.map(t => `<span class="tag">${t}</span>`).join('')}
+      <div class="card-actions">
+        <button class="icon-btn del" onclick="deleteMember('${m.id}')" title="Remove">
+          <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function listCardHTML(m, i) {
+  const initials = m.name.split(' ').map(w => w[0]).join('').slice(0,2).toUpperCase();
+  const avatarClass = m.type === 'student' ? 'avatar-student' : 'avatar-professor';
+  return `<div class="list-card" style="animation-delay:${i*0.04}s">
+    <div class="member-avatar ${avatarClass}" style="width:40px;height:40px;border-radius:10px;font-size:1rem;">${initials}</div>
+    <div class="list-name">${m.name}</div>
+    <div class="list-dept">${m.dept || '—'}</div>
+    <div class="list-year">${m.type === 'student' ? (m.roll || '') : (m.empId || '')}</div>
+    <span class="tag">${m.type === 'student' ? (m.program || 'Student') : (m.designation || 'Faculty')}</span>
+    <button class="icon-btn del" onclick="deleteMember('${m.id}')" title="Remove">
+      <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6M10 11v6M14 11v6M9 6V4h6v2"/></svg>
+    </button>
+  </div>`;
+}
+
+// ══════════════════════════════════
+//  FILTERS & VIEW
+// ══════════════════════════════════
+function setFilter(type, val, el) {
+  el.closest('.controls-row').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (type === 'student') studentFilter = val;
+  else facultyFilter = val;
+  renderDirectory(type);
+}
+
+function filterMembers(type) { renderDirectory(type); }
+
+function toggleView(type, view) {
+  if (type === 'student') {
+    studentView = view;
+    document.getElementById('sgrid-btn').classList.toggle('active', view === 'grid');
+    document.getElementById('slist-btn').classList.toggle('active', view === 'list');
+  } else {
+    facultyView = view;
+    document.getElementById('fgrid-btn').classList.toggle('active', view === 'grid');
+    document.getElementById('flist-btn').classList.toggle('active', view === 'list');
+  }
+  renderDirectory(type);
+}
+
+// ══════════════════════════════════
+//  ADD MEMBER MODAL
+// ══════════════════════════════════
+const studentFields = [
+  { label:'Full Name', key:'name', type:'text', placeholder:'e.g. Rahul Kumar', full:false },
+  { label:'Roll Number', key:'roll', type:'text', placeholder:'e.g. 2201CS001', full:false },
+  { label:'Department', key:'dept', type:'select', options:['Computer Science & Engg.','Electrical Engineering','Mechanical Engineering','Civil Engineering','Chemical Engineering','Physics','Chemistry','Mathematics','Humanities & Social Sciences','Material Science'] },
+  { label:'Program', key:'program', type:'select', options:['BTech','MTech','PhD','MSc'] },
+  { label:'Year', key:'year', type:'select', options:['1st Year','2nd Year','3rd Year','4th Year','5th Year'] },
+  { label:'CGPA', key:'cgpa', type:'text', placeholder:'e.g. 8.75' },
+  { label:'Email', key:'email', type:'email', placeholder:'roll@university.edu', full:false },
+  { label:'Phone', key:'phone', type:'text', placeholder:'+91 XXXXX XXXXX', full:false },
+  { label:'Hostel', key:'hostel', type:'select', options:['Block A','Block B','Block C','Block D','Block E','Faculty Quarters'] },
+  { label:'Research Interest', key:'research', type:'text', placeholder:'e.g. Machine Learning' },
+  { label:'Batch Year', key:'joined', type:'text', placeholder:'e.g. 2022' },
+];
+
+const profFields = [
+  { label:'Full Name', key:'name', type:'text', placeholder:'e.g. Prof. Rajesh Gupta', full:false },
+  { label:'Employee ID', key:'empId', type:'text', placeholder:'e.g. CC-F050', full:false },
+  { label:'Department', key:'dept', type:'select', options:['Computer Science & Engg.','Electrical Engineering','Mechanical Engineering','Civil Engineering','Chemical Engineering','Physics','Chemistry','Mathematics','Humanities & Social Sciences','Material Science'] },
+  { label:'Designation', key:'designation', type:'select', options:['Professor','Associate Professor','Assistant Professor','Adjunct Professor','Visiting Professor','Research Scientist'] },
+  { label:'Specialization', key:'specialization', type:'text', placeholder:'e.g. Machine Learning, Robotics', full:true },
+  { label:'Email', key:'email', type:'email', placeholder:'name@university.edu', full:false },
+  { label:'Phone', key:'phone', type:'text', placeholder:'+91 XXXXX XXXXX', full:false },
+  { label:'Office Room', key:'office', type:'text', placeholder:'e.g. CS-301', full:false },
+  { label:'Experience', key:'experience', type:'text', placeholder:'e.g. 10 yrs', full:false },
+  { label:'PhD From', key:'phd', type:'text', placeholder:'e.g. MIT, Stanford', full:false },
+  { label:'Joined Year', key:'joined', type:'text', placeholder:'e.g. 2015', full:false },
+];
+
+function openAddModal(type) {
+  currentAddType = type;
+  const isStudent = type === 'student';
+  document.getElementById('add-modal-title').innerHTML = `Add <span>${isStudent ? 'Student' : 'Faculty'}</span>`;
+  const fields = isStudent ? studentFields : profFields;
+  document.getElementById('add-form-fields').innerHTML = fields.map(f => {
+    const full = f.full ? ' full' : '';
+    if (f.type === 'select') {
+      return `<div class="form-group${full}">
+        <label>${f.label}</label>
+        <select class="form-select" id="field-${f.key}">
+          <option value="">— Select —</option>
+          ${f.options.map(o => `<option value="${o}">${o}</option>`).join('')}
+        </select>
+      </div>`;
+    }
+    return `<div class="form-group${full}">
+      <label>${f.label}</label>
+      <input class="form-input" id="field-${f.key}" type="${f.type}" placeholder="${f.placeholder || ''}">
+    </div>`;
+  }).join('');
+  document.getElementById('add-modal').classList.add('open');
+}
+
+function submitMember() {
+  const isStudent = currentAddType === 'student';
+  const fields = isStudent ? studentFields : profFields;
+  const member = { type: currentAddType, id: Date.now().toString() };
+  let valid = true;
+  fields.forEach(f => {
+    const el = document.getElementById('field-' + f.key);
+    if (el) member[f.key] = el.value.trim();
+    if (f.key === 'name' && !member[f.key]) valid = false;
+  });
+  if (!valid) { showToast('error', '⚠️', 'Please enter at least a name.'); return; }
+  if (!member.name) { showToast('error', '⚠️', 'Name is required.'); return; }
+  members.unshift(member);
+  saveMembers();
+  closeModal('add-modal');
+  showToast('success', '✓', `${member.name} added to directory!`);
+  showPage(isStudent ? 'students' : 'faculty');
+}
+
+// ══════════════════════════════════
+//  DELETE
+// ══════════════════════════════════
+function deleteMember(id) {
+  if (!confirm('Remove this member from the directory?')) return;
+  const m = members.find(x => x.id === id);
+  members = members.filter(x => x.id !== id);
+  saveMembers();
+  renderDirectory(m?.type === 'student' ? 'student' : 'faculty');
+  showToast('success', '🗑', 'Member removed from directory.');
+}
+
+// ══════════════════════════════════
+//  AUTH
+// ══════════════════════════════════
+function openAuth(tab) {
+  switchAuthTab(tab);
+  document.getElementById('auth-modal').classList.add('open');
+}
+
+function switchAuthTab(tab) {
+  document.getElementById('tab-login').classList.toggle('active', tab === 'login');
+  document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+  if (tab === 'login') {
+    document.getElementById('auth-title').innerHTML = 'Welcome <span>Back</span>';
+    document.getElementById('auth-form').innerHTML = `
+      <div class="form-group" style="margin-bottom:14px;">
+        <label>Email / Roll No</label>
+        <input class="form-input" id="auth-email" type="text" placeholder="your@university.edu">
+      </div>
+      <div class="form-group" style="margin-bottom:6px;">
+        <label>Password</label>
+        <input class="form-input" id="auth-pass" type="password" placeholder="••••••••">
+      </div>
+      <button class="form-submit" onclick="doLogin()">Sign In</button>
+      <p style="text-align:center;margin-top:14px;font-size:.82rem;color:var(--text-dim);">Don't have an account? <a href="#" onclick="switchAuthTab('signup')" style="color:var(--gold);text-decoration:none;">Register</a></p>`;
+  } else {
+    document.getElementById('auth-title').innerHTML = 'Create <span>Account</span>';
+    document.getElementById('auth-form').innerHTML = `
+      <div class="form-grid">
+        <div class="form-group"><label>Full Name</label><input class="form-input" id="reg-name" type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Role</label><select class="form-select" id="reg-role"><option value="student">Student</option><option value="faculty">Faculty</option><option value="admin">Admin</option></select></div>
+        <div class="form-group full"><label>Email</label><input class="form-input" id="reg-email" type="email" placeholder="your@university.edu"></div>
+        <div class="form-group"><label>Password</label><input class="form-input" id="reg-pass" type="password" placeholder="Min 6 chars"></div>
+        <div class="form-group"><label>Confirm Password</label><input class="form-input" id="reg-pass2" type="password" placeholder="Repeat password"></div>
+      </div>
+      <button class="form-submit" onclick="doSignup()">Create Account</button>
+      <p style="text-align:center;margin-top:14px;font-size:.82rem;color:var(--text-dim);">Already registered? <a href="#" onclick="switchAuthTab('login')" style="color:var(--gold);text-decoration:none;">Sign In</a></p>`;
+  }
+}
+
+function doLogin() {
+  const email = document.getElementById('auth-email').value.trim();
+  const pass = document.getElementById('auth-pass').value;
+  if (!email || !pass) { showToast('error','⚠️','Please fill all fields.'); return; }
+  const user = users.find(u => (u.email === email || u.name === email) && u.pass === pass);
+  if (!user) { showToast('error','✕','Invalid credentials. Try again.'); return; }
+  currentUser = user;
+  localStorage.setItem('cc_user', JSON.stringify(user));
+  closeModal('auth-modal');
+  renderHeader();
+  showToast('success','✓',`Welcome back, ${user.name}!`);
+  // Redirect to pending page after login
+  const dest = pendingPage || null;
+  pendingPage = null;
+  if (dest) setTimeout(() => showPage(dest), 300);
+}
+
+function doSignup() {
+  const name = document.getElementById('reg-name').value.trim();
+  const email = document.getElementById('reg-email').value.trim();
+  const role = document.getElementById('reg-role').value;
+  const pass = document.getElementById('reg-pass').value;
+  const pass2 = document.getElementById('reg-pass2').value;
+  if (!name || !email || !pass) { showToast('error','⚠️','Please fill all required fields.'); return; }
+  if (pass.length < 6) { showToast('error','⚠️','Password must be at least 6 characters.'); return; }
+  if (pass !== pass2) { showToast('error','✕','Passwords do not match.'); return; }
+  if (users.find(u => u.email === email)) { showToast('error','✕','Email already registered.'); return; }
+  const user = { name, email, role, pass };
+  users.push(user);
+  localStorage.setItem('cc_users', JSON.stringify(users));
+  currentUser = user;
+  localStorage.setItem('cc_user', JSON.stringify(user));
+  closeModal('auth-modal');
+  renderHeader();
+  showToast('success','🎓',`Welcome to CampusConnect, ${name}!`);
+  const dest = pendingPage || null;
+  pendingPage = null;
+  if (dest) setTimeout(() => showPage(dest), 300);
+}
+
+function doLogout() {
+  currentUser = null;
+  localStorage.removeItem('cc_user');
+  renderHeader();
+  showPage('home');
+  showToast('success','👋','Signed out successfully.');
+}
+
+function renderHeader() {
+  const el = document.getElementById('header-actions');
+  const sBtn = document.getElementById('nav-students');
+  const fBtn = document.getElementById('nav-faculty');
+  const stBtn = document.getElementById('nav-study');
+  if (currentUser) {
+    if (sBtn) sBtn.textContent = 'Students';
+    if (fBtn) fBtn.textContent = 'Faculty';
+    if (stBtn) stBtn.textContent = 'Study';
+    const initials = currentUser.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
+    const role = currentUser.role || 'student';
+    el.innerHTML = `<div class="user-chip">
+      <div class="user-avatar">${initials}</div>
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <span class="user-name">${currentUser.name}</span>
+        <span class="role-pill ${role}">${role.charAt(0).toUpperCase()+role.slice(1)}</span>
+      </div>
+    </div>
+    <button class="btn-logout" onclick="doLogout()">Sign out</button>`;
+  } else {
+    if (sBtn) sBtn.textContent = 'Students 🔒';
+    if (fBtn) fBtn.textContent = 'Faculty 🔒';
+    if (stBtn) stBtn.textContent = 'Study 🔒';
+    el.innerHTML = `<button class="btn-sign outline" onclick="openAuth('login')">Sign In</button>
+    <button class="btn-sign fill" onclick="openAuth('signup')">Register</button>`;
+  }
+}
+
+// ══════════════════════════════════
+//  MODAL UTILS
+// ══════════════════════════════════
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+// ══════════════════════════════════
+//  TOAST
+// ══════════════════════════════════
+let toastTimer;
+function showToast(type, icon, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-icon').textContent = icon;
+  document.getElementById('toast-icon').className = `toast-icon ${type}`;
+  document.getElementById('toast-msg').textContent = msg;
+  t.className = `show ${type}`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.className = '', 3000);
+}
+
+// ══════════════════════════════════
+//  INIT
+// ══════════════════════════════════
+updateStats();
+renderHeader();
+</script>
+</body>
+</html>
